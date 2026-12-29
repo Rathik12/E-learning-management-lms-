@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Management System</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7fb;
+        color: #243047;
+    }
+
+    nav {
+        background-color: #173b70;
+        color: white;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav h2 {
+        font-size: 24px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 75px 20px;
+        background-color: #dceaff;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .button {
+        display: inline-block;
+        background-color: #1766d1;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin: 5px;
+    }
+
+    .courses {
+        padding: 50px 8%;
+        text-align: center;
+    }
+
+    .courses h2 {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+
+    .course-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+    }
+
+    .course-card {
+        background-color: white;
+        padding: 28px 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .course-card h3 {
+        margin: 15px 0;
+    }
+
+    .course-card p {
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    footer {
+        background-color: #173b70;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            flex-direction: column;
+        }
+
+        nav a {
+            margin: 8px;
+        }
+
+        .hero h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 E-Learning</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Learn New Skills Online</h1>
+
+    <p>
+        Explore courses, develop your knowledge,
+        and build your future with us.
+    </p>
+
+    <a href="#courses" class="button">Explore Courses</a>
+    <a href="/register" class="button">Join Now</a>
+</section>
+
+<section class="courses" id="courses">
+    <h2>Popular Courses</h2>
+
+    <div class="course-container">
+
+        <div class="course-card">
+            <div style="font-size: 40px;">🐍</div>
+            <h3>Python Programming</h3>
+            <p>Learn Python fundamentals, variables,
+            functions, and object-oriented programming.</p>
+            <a href="/login" class="button">View Course</a>
+        </div>
+
+        <div class="course-card">
+            <div style="font-size: 40px;">🌐</div>
+            <h3>Web Development</h3>
+            <p>Discover HTML, CSS, and the basics
+            of building interactive websites.</p>
+            <a href="/login" class="button">View Course</a>
+        </div>
+
+        <div class="course-card">
+            <div style="font-size: 40px;">🗄️</div>
+            <h3>MySQL Database</h3>
+            <p>Understand SQL queries, database
+            tables, relationships, and data management.</p>
+            <a href="/login" class="button">View Course</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 E-Learning Management System | BCA Project</p>
+</footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

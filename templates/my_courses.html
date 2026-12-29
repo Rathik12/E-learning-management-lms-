@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Courses - E-Learning Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+        }
+
+        .course-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .course {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course h2 {
+            color: #243b55;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .instructor {
+            margin-top: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #243b55;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .button:hover {
+            background: #365779;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .navigation a {
+            color: #243b55;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Available Courses</h1>
+        <p>Explore our courses and start your learning journey!</p>
+    </header>
+
+    <main class="course-container">
+
+        {% if courses %}
+
+            {% for course in courses %}
+
+                <article class="course">
+
+                    <h2>{{ course.title }}</h2>
+
+                    <p class="description">
+                        {{ course.description or "No description available." }}
+                    </p>
+
+                    <p class="instructor">
+                        <strong>Instructor:</strong>
+                        {{ course.instructor or "Not specified" }}
+                    </p>
+
+                    <a class="button"
+                       href="{{ url_for('course_details', course_id=course.id) }}">
+                        View Course
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h2>No Courses Available</h2>
+                <p>There are currently no courses in the database.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <nav class="navigation">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('my_courses') }}">My Courses</a>
+        <a href="{{ url_for('my_progress') }}">My Progress</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

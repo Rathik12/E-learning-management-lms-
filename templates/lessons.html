@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ course.title }} - Course Lessons</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.15);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-block;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #3730a3;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Lesson Cards */
+        .lesson {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .lesson:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-number {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .lesson h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .lesson-content {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        /* Buttons */
+        .button {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #3730a3;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .video-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Empty State */
+        .empty-message {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .empty-message h2 {
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .empty-message p {
+            color: #64748b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .lesson {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Course Header -->
+        <div class="header">
+            <h1>📚 {{ course.title }}</h1>
+
+            <p>
+                Explore your course lessons and improve your knowledge
+                step by step.
+            </p>
+        </div>
+
+        <!-- Back Navigation -->
+        <a class="back-link" href="{{ url_for('my_courses') }}">
+            &larr; Back to My Courses
+        </a>
+
+        <!-- Lessons Section -->
+        <h2 class="section-heading">Course Lessons</h2>
+
+        <p class="section-description">
+            Choose a lesson below to begin learning.
+        </p>
+
+        {% if lessons %}
+
+            {% for lesson in lessons %}
+
+                <div class="lesson">
+
+                    <div class="lesson-info">
+
+                        <span class="lesson-number">
+                            Lesson {{ loop.index }}
+                        </span>
+
+                        <h2>{{ lesson.title }}</h2>
+
+                        {% if lesson.content %}
+                            <p class="lesson-content">
+                                {{ lesson.content }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                    <a class="button"
+                       href="{{ url_for('lesson_details',
+                                       lesson_id=lesson.id) }}">
+                        Open Lesson →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h2>📖 No Lessons Available</h2>
+
+                <p>
+                    No lessons have been added to this course yet.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

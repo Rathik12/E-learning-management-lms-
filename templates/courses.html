@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Courses | E-Learning</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #5367d5;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .button {
+            display: inline-block;
+            background: #5367d5;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h2>🎓 E-Learning — Available Courses</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <h1>📚 Explore All Courses</h1>
+
+        {% if courses %}
+            {% for course in courses %}
+                <div class="course-card">
+                    <h2>{{ course.title }}</h2>
+
+                    <p>
+                        {{ course.description or "No description available." }}
+                    </p>
+
+                    <p>
+                        Instructor:
+                        {{ course.instructor or "Not assigned" }}
+                    </p>
+
+                    <a class="button"
+                       href="{{ url_for('course_details', course_id=course.id) }}">
+                        View Course
+                    </a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <h3>No courses are available yet.</h3>
+            </div>
+        {% endif %}
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

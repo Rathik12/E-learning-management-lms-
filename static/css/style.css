@@ -1,0 +1,14 @@
+/* Shared styles for the E-Learning Management System */
+:root { color-scheme: light; --brand:#5865d8; --brand-dark:#3544b5; --ink:#1f2937; --muted:#64748b; --surface:#fff; --page:#f4f6fb; --border:#e5e7eb; --success:#16834a; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { color:var(--ink); }
+a { transition:color .18s ease, background-color .18s ease, transform .18s ease; }
+button, input, select, textarea { font:inherit; }
+button { cursor:pointer; }
+img { max-width:100%; height:auto; }
+:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.flash-messages { width:min(100% - 32px, 1000px); margin:16px auto; }
+.flash-message { padding:12px 16px; margin:8px 0; border:1px solid #bfdbfe; border-radius:9px; background:#eff6ff; color:#1e40af; }
+.site-footer { padding:24px 16px; text-align:center; color:var(--muted); font-size:.9rem; }
+@media (max-width:640px) { body { overflow-wrap:anywhere; } }

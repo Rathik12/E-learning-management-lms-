@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ course.title }} - Lessons</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b70;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .lesson-card a {
+            color: #0759c7;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .lesson-card a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0759c7;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <a class="back-link" href="{{ url_for('course_details', course_id=course.id) }}">
+            &larr; Back to Course
+        </a>
+
+        <h1>{{ course.title }} - Lessons</h1>
+
+        <p>Select a lesson below to start learning.</p>
+
+        {% if lessons %}
+
+            {% for lesson in lessons %}
+
+                <div class="lesson-card">
+                    <a href="{{ url_for('lesson_details', lesson_id=lesson.id) }}">
+                        Lesson {{ lesson.lesson_order }}: {{ lesson.title }}
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <p>No lessons are available for this course yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
